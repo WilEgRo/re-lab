@@ -1,0 +1,17 @@
+# Referencias y binarios que no se versionan
+vendor/
+node_modules/
+*.o
+*.out
+*.exe
+*.dll
+*.so
+adivina
+targets/practica-01/adivina
+__pycache__/
+*.pyc
+.DS_Store
+.env
+# Herramientas pagas, licencias o claves: nunca van al repo
+*.key
+*.lic
