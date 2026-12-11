@@ -1,6 +1,6 @@
 # Herramientas
 
-## Estado verificado en esta VM (Linux, 2026-12-11)
+## Estado verificado en Linux (VM, 2026-12-11)
 
 | Herramienta | Estado | Uso |
 |---|---|---|
@@ -41,7 +41,7 @@ IDA o Kuna. Sin ninguno de ellos, sus funciones de descompilado nativo
 quedan limitadas; el análisis de JavaScript/Electron y web no depende
 de eso.
 
-## Herramientas opcionales (PC de Wilson, Windows)
+## Herramientas opcionales (Windows)
 
 - **Ghidra**: descargar de https://ghidra-sre.org, requiere Java 21+.
   Es la opción libre recomendada para descompilar.

@@ -2,7 +2,7 @@
 
 ## Qué se probó
 
-En la VM Linux, sin instalar nada permanente:
+En Linux (VM), sin instalar nada permanente:
 
 ```bash
 npx -y rea-agents@latest --help
@@ -41,8 +41,7 @@ Según su propio mensaje de remediación, alguna de estas opciones:
 - El CLI de REA **funciona** en este entorno y sirve sin proveedor
   para análisis de JavaScript/Electron y web.
 - Para binarios nativos (C, juegos compilados) necesita un proveedor.
-  La opción libre es Ghidra, que se puede instalar en la PC de Wilson
-  (Windows) o acá más adelante si Wilson lo aprueba explícitamente
-  (instalar Java + Ghidra es pesado, pero viable).
+  La opción libre es Ghidra, que se puede instalar en Windows o en
+  Linux (VM). Instalar Java + Ghidra es pesado, pero viable.
 - Mientras tanto, el lab sigue con las herramientas livianas
   (`file`, `strings`, `objdump`, `readelf`, `radare2`).

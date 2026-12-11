@@ -51,7 +51,7 @@ Tampoco se incluye su contenido en este repo: se clona aparte.
 
 Detalle completo: `docs/flujo-clean-room.md`.
 
-## Empezar en esta VM (Linux)
+## Empezar en Linux (VM)
 
 ```bash
 git clone https://github.com/WilEgRo/re-lab.git
@@ -60,7 +60,7 @@ bash scripts/verificar-herramientas.sh
 bash scripts/clonar-referencias.sh   # opcional, solo referencias locales
 ```
 
-## Empezar en la PC de Wilson (Windows)
+## Empezar en Windows
 
 ```bash
 git clone https://github.com/WilEgRo/re-lab.git
@@ -84,5 +84,5 @@ la nota en `notes/practica-01.md`.
 
 ## Estado del lab
 
-Montado el 2026-12-11 en una VM Linux. Ver `docs/herramientas.md` para
+Creado el 2026-12-11. Ver `docs/herramientas.md` para
 el detalle de qué se probó y qué quedó pendiente.
