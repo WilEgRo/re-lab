@@ -413,3 +413,58 @@ bundles de nivel, y REA CLI (`npx rea-agents doctor`).
 - El generador nuestro corrige además un bug del MVP anterior:
   el cruce de palabras tenía las coordenadas al revés, por eso
   salían tableros ralos con pocos cruces.
+
+## 10. Niveles del original: cómo se llenan (2026-12-12)
+
+Análisis profundo de los paquetes de niveles, documentado aparte en
+[notes/niveles-original-llenado.md](niveles-original-llenado.md).
+Resumen de lo medido en los 40 niveles en español (20 es-ES + 20
+es-MX-LATAM, muestra completa):
+
+- Formato entendido: bundle UnityFS con `LevelBundle` (tamaño) y
+  `LevelBundleData` (lista de celdas en orden fila por fila, más
+  `PrefilledVariants`). 4 tipos de celda: letra, pista de texto,
+  pista de icono y pista doble (dos pistas en una casilla: una para
+  la derecha y otra para abajo). `Dir` es la orientación de la
+  palabra: 1 = horizontal, 2 = vertical.
+- Tamaños: 7x7 (4), **7x9 (30)**, 8x10 (6). El dominante es 7x9, no
+  10x10.
+- Palabras por nivel: 19-31, media 24,3. Largo medio de palabra:
+  **3,55 letras**; el 71,6% tiene 4 o menos. Palabras de 1 letra:
+  media 3,5 por nivel.
+- Diccionario rico en cortas: 127 palabras distintas de 2 letras,
+  129 de 3 y 142 de 4 en solo 40 niveles. Ahí está la diferencia con
+  nosotros: nuestro vocabulario Pokémon casi no tiene palabras de
+  3-4 letras.
+- Fila 0: 100% pistas. Columna 0: solo 1 pista (la esquina (0,0),
+  pista del primer vertical); el resto son letras. Última columna:
+  casi toda pistas, y son las pistas de las horizontales de la fila
+  siguiente. Pistas interiores: media 6 por nivel (unas 4,25
+  dobles). Cada palabra tiene exactamente una pista (0 sin pista en
+  40 niveles).
+- Cada celda de letra pertenece a exactamente 2 palabras (1724 de
+  1724): tablero entrecruzado al 100%. Una sola celda vacía por
+  nivel, siempre la esquina inferior derecha.
+- El primer vertical mide alto-1 (6/8/9) y lo cruzan 6/8/9
+  horizontales; se puede resolver porque las que lo cruzan son
+  cortas y el diccionario corto es enorme.
+- El 12% de las pistas de texto son patrones parciales con guiones
+  bajos que revelan algunas letras.
+- Pregunta abierta: `PrefilledVariants` cubre el 92,8% de las celdas
+  de letra, pero las capturas del juego en vivo muestran muchas
+  menos letras dadas al inicio; no copiar ese 93% sin resolverlo.
+- Discrepancia: en los datos guardados el borde horizontal está en
+  la última columna; en las capturas está en la primera. La
+  estructura (un borde vertical + un borde horizontal + dobles) es
+  la misma.
+
+Conclusión: el original NO genera en runtime; los niveles vienen
+pre-construidos y el problema de llenado se resuelve offline, con
+tableros chicos (7x9), palabras cortas (media 3,55) y un diccionario
+enorme de palabras comunes de 2-4 letras. Lo que debemos copiar
+estructuralmente (lista completa en la nota enlazada): generar
+plantillas offline y embarcar solo las que llenan 20/20, tamaño
+principal 7x9, trozos en el tablero de 3-5 letras (nuestra
+"cortada" es el equivalente de su diccionario corto), 3-4 palabras
+de 1 letra por tablero, todo entrecruzado, y dificultad por cantidad
+de pistas/ayudas, no por tamaño.
